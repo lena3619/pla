@@ -50,7 +50,7 @@ export function createTransferView(main, store, { escapeHtml: html, program, onC
 
   async function loadCatalog() {
     if (!catalog) {
-      const response = await fetch(new URL('../data/ops-catalog.json', import.meta.url), { signal: handlers.signal });
+      const response = await fetch(new URL('./ops-catalog.json', import.meta.url), { signal: handlers.signal });
       if (!response.ok) throw new Error('Проверенный справочник ОПСДиСД не загрузился.');
       catalog = await response.json();
     }
