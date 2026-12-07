@@ -1,0 +1,61 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="./js/frame-guard.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>PLA — музыкальный кабинет</title><link rel="stylesheet" href="./music/music.css"><script defer src="./vendor/supabase.js"></script><script defer src="./vendor/zip-core.js"></script><script defer src="./vendor/tus.js"></script><script type="module" src="./music/music-cloud.js"></script></head><body>  <section id="auth-gate" class="auth-gate card" tabindex="-1" aria-labelledby="auth-title">
+    <h1 id="auth-title">Личная юридическая академия</h1>
+    <div data-auth-view="loading">
+      <p>Проверяем сеанс…</p>
+      <p class="small muted">Если экран не меняется и вы открыли этот HTML из папки, запустите академию по инструкции в README. Адрес локального запуска — <a href="http://127.0.0.1:8073/">http://127.0.0.1:8073/</a>.</p>
+    </div>
+    <p data-auth-view="setup" hidden>Перед первым входом настройте тестовый проект Supabase.</p>
+    <form data-auth-view="login" data-auth-form="login" class="stack" hidden>
+      <h2>Вход владельца</h2>
+      <div class="field"><label for="login-email">Электронная почта</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="login-password">Пароль</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+      <div class="program-actions"><button class="button" type="submit">Войти</button>
+        <button class="button button-secondary" type="button" data-auth-go="reset">Забыли пароль?</button></div>
+    </form>
+    <form data-auth-view="reset" data-auth-form="reset" class="stack" hidden>
+      <h2>Восстановить доступ</h2>
+      <div class="field"><label for="reset-email">Электронная почта владельца</label>
+        <input id="reset-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="program-actions"><button class="button" type="submit">Отправить письмо</button>
+        <button class="button button-secondary" type="button" data-auth-go="login">Ко входу</button></div>
+    </form>
+    <form data-auth-view="verify" data-auth-form="verify" class="stack" hidden>
+      <h2>Подтвердите восстановление</h2>
+      <button class="button" type="submit">Перейти к смене пароля</button>
+    </form>
+    <form data-auth-view="password" data-auth-form="password" class="stack" hidden>
+      <h2>Новый пароль</h2>
+      <div class="field"><label for="new-password">Новый пароль (от 12 символов)</label>
+        <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" required></div>
+      <div class="field"><label for="confirm-password">Повторите пароль</label>
+        <input id="confirm-password" name="confirmation" type="password" autocomplete="new-password" minlength="12" required></div>
+      <button class="button" type="submit">Изменить пароль</button>
+    </form>
+    <p><a href="./#academies">Вернуться в PLA</a></p><p id="auth-status" class="program-feedback" role="status"></p>
+    <noscript><p>Для работы приложения включите JavaScript в браузере.</p></noscript>
+  </section>
+<div class="workspace" hidden><div class="cloud-toolbar"><a class="btn outline" href="./#academies">← Мои академии PLA</a><a class="btn outline" href="./#schedule">Расписание PLA</a><button type="button" class="btn secondary" id="music-refresh">Обновить</button><button type="button" class="btn secondary" id="music-signout">Выйти</button></div><div class="cloud-status" id="music-status" role="status" aria-live="polite"></div><div class="cloud-toolbar" id="music-pending" hidden><button type="button" class="btn" id="music-retry">Повторить сохранение</button><button type="button" class="btn outline" id="music-copy-draft">Копировать несохранённые данные</button><button type="button" class="btn outline" id="music-discard">Отменить черновик и обновить</button></div><div class="cloud-toolbar" id="music-copy-panel" hidden><label class="field"><span>Копирование вручную</span><textarea id="music-copy-text" readonly rows="5"></textarea></label><button type="button" class="btn outline" id="music-copy-close">Закрыть текст</button></div><header class="top">
+ <div class="top-inner">
+  <div class="eyebrow">ОПСДиСД / Professional music &amp; entertainment</div>
+  <h1>Карманная академия<br>музыкального продюсера</h1>
+  <p>От музыкального слуха и создания записи до развития артистов, интеллектуальных прав, международных релизов и управления сильным продюсерским агентством.</p>
+  <div class="hero-bottom">
+   <span class="hero-pill hero-lime">41 модуль · 287 занятий</span>
+   <span class="hero-pill">7 этапов</span>
+   <span class="hero-pill">Россия + международная практика</span>
+   <span class="hero-pill">Самостоятельно · облачный кабинет PLA</span>
+  </div>
+ </div>
+</header>
+<div class="shell">
+ <aside class="sidebar" aria-label="Разделы учебной академии">
+  <div class="sidelabel">Учебный кабинет</div>
+  <button type="button" class="nav-button" data-nav="home" data-music-click="go('home')"><span aria-hidden="true" class="nav-ico">◈</span>Главная</button><button type="button" class="nav-button" data-nav="program" data-music-click="go('program')"><span aria-hidden="true" class="nav-ico">▦</span>Программа</button><button type="button" class="nav-button" data-nav="lesson" data-music-click="go('lesson')"><span aria-hidden="true" class="nav-ico">♪</span>Текущее занятие</button><button type="button" class="nav-button" data-nav="review" data-music-click="go('review')"><span aria-hidden="true" class="nav-ico">↺</span>Повторение</button><button type="button" class="nav-button" data-nav="practice" data-music-click="go('practice')"><span aria-hidden="true" class="nav-ico">◷</span>Ежедневная практика</button><button type="button" class="nav-button" data-nav="progress" data-music-click="go('progress')"><span aria-hidden="true" class="nav-ico">▥</span>Оценки и компетенции</button><button type="button" class="nav-button" data-nav="quiz" data-music-click="go('quiz')"><span aria-hidden="true" class="nav-ico">✓</span>Самопроверка</button><button type="button" class="nav-button" data-nav="tools" data-music-click="go('tools')"><span aria-hidden="true" class="nav-ico">∑</span>Калькуляторы</button><button type="button" class="nav-button" data-nav="resources" data-music-click="go('resources')"><span aria-hidden="true" class="nav-ico">⌘</span>Библиотека</button><button type="button" class="nav-button" data-nav="law" data-music-click="go('law')"><span aria-hidden="true" class="nav-ico">§</span>Нормативная база</button><button type="button" class="nav-button" data-nav="templates" data-music-click="go('templates')"><span aria-hidden="true" class="nav-ico">▤</span>Шаблоны</button><button type="button" class="nav-button" data-nav="documents" data-music-click="go('documents')"><span aria-hidden="true" class="nav-ico">▣</span>Все файлы</button><button type="button" class="nav-button" data-nav="portfolio" data-music-click="go('portfolio')"><span aria-hidden="true" class="nav-ico">★</span>Портфолио</button><button type="button" class="nav-button" data-nav="settings" data-music-click="go('settings')"><span aria-hidden="true" class="nav-ico">⚙</span>Настройки</button>
+  <div class="side-foot"><b>Облачный кабинет · этап 2</b><p>Дневник, тесты и компетенции — в облаке. Оценки и файлы — в общем PLA до следующего этапа.</p><span id="currentView" class="eyebrow" data-music-style="preview-current-view">Обзор</span></div>
+ </aside>
+ <main class="main" id="content" aria-live="polite"></main>
+</div>
+<footer class="footer" data-music-style="preview-footer">ОПСДиСД · музыкальная индустрия · учебная программа и рабочий справочник. Это не государственная образовательная аккредитация и не индивидуальное юридическое или финансовое заключение. Проверка ориентиров: 1 декабря 2026 г.</footer>
+</div></body></html>
